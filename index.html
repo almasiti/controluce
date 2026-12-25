@@ -107,7 +107,7 @@ let W,H,D,seg=[],dirty=true,ptr=null;
 /* telo, auto e zoom sono un solo filmato: 369 fotogrammi video (93 calcolati). TT = punto in cui il telo e' uscito, fotogramma 44 */
 const TT=.457,anim=[],sveglia=()=>{dirty=true};
 const fonte=(n,anello,nome,sigla)=>{let P=[],V=null;const imm=()=>{V=null;P=Array(n);const q=[];for(const k of[8,4,2,1])for(let i=0;i<n;i+=k)if(!q.includes(i))q.push(i);let j=0;const nx=()=>{if(j>=q.length)return;const i=q[j++],m=new Image;m.onload=()=>{P[i]=m;sveglia();nx()};m.onerror=nx;m.src=`i/${sigla}${String(i).padStart(2,'0')}.webp`};for(let k=0;k<5;k++)nx()};
- return{carica(){V=cine(anello?n*4:(n-1)*4+1,.25,{pronto:sveglia,anello});V.carica({stretto:innerWidth<800,video:'i/'+nome+(anello?4:''),g:anello?4:8,senza:imm})},pronta:()=>V?V.pronta():P.length>0,vicino(t){if(V)return V.vicino(t);t=Math.round(t);for(let d=0;d<n;d++)for(const j of[t-d,t+d]){const i=anello?(j+2*n)%n:j;if(P[i])return[i,P[i]]}return[-1,null]}}};
+ return{carica(){V=cine(anello?n*4:(n-1)*4+1,.25,{pronto:sveglia,anello});V.carica({stretto:innerWidth<800,video:'i/'+nome+4,g:4,senza:imm})},pronta:()=>V?V.pronta():P.length>0,vicino(t){if(V)return V.vicino(t);t=Math.round(t);for(let d=0;d<n;d++)for(const j of[t-d,t+d]){const i=anello?(j+2*n)%n:j;if(P[i])return[i,P[i]]}return[-1,null]}}};
 const pel=fonte(N,false,'film','f'),pg=fonte(60,true,'giro','g');pel.carica();
 /* graffi: ognuno brilla solo se è perpendicolare al raggio che parte dalla lampada */
 const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(77);
