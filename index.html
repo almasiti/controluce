@@ -148,6 +148,8 @@ let pr_=0;const tick=ora=>{const kk=1-Math.exp(-Math.min(50,ora-pr_||16)/105);pr
  dirty=false;requestAnimationFrame(tick)};
 const mac=$('macro');mac.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;ptr=ptr||{k:0};ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true;dirty=true});mac.addEventListener('pointerleave',()=>{if(ptr){ptr.on=false;dirty=true}});
 $('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);$('esito').textContent=`“Ho una ${d.get('auto')} ${d.get('colore')} e vorrei ${d.get('cosa')}. Posso portarla ${d.get('quando')}.” Questo è un sito dimostrativo: in quello vero la richiesta arriva allo studio.`});
-let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=innerWidth;size()}});lw=innerWidth;size();tick(0)}
+let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=innerWidth;size()}});lw=innerWidth;size();tick(0);
+/* la scheda video prepara i graffi mentre si guarda ancora il telo: cosi' la prima volta non c'e' lo scatto */
+if(self.createImageBitmap&&!calm)setTimeout(async()=>{for(const p of[.03,.2,.34,.5,.62,.75]){if(acts[1].on)break;paint(p);try{(await createImageBitmap(c2,0,0,8,8)).close()}catch{}await new Promise(r=>setTimeout(r,60))}dirty=true},900)}
 </script>
 </body></html>
