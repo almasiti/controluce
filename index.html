@@ -28,13 +28,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #luce{height:700vh;background:#fff;color:#000}
 #luce .cue{color:#000;font-size:clamp(46px,9vw,144px);max-width:9ch;top:13svh}
 #luce .cue span,#luce .tr span{background:none;color:inherit}
+#luce .pin{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.presa{cursor:grab}.tiene{cursor:grabbing}.gira{position:absolute;z-index:3;right:max(20px,3.4vw);top:9svh;border:0;background:none;color:#000;font:500 18px "Familjen Grotesk",system-ui,sans-serif;min-height:48px;padding:0;cursor:pointer;display:flex;align-items:center;gap:.7em;opacity:0;visibility:hidden}.gira svg{width:2.6em;height:1.1em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6}.gira:focus-visible{outline:2px solid #000;outline-offset:4px}
 .tr{position:absolute;left:max(20px,7vw);right:max(20px,7vw);bottom:7svh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 6vw;align-items:end;opacity:0;visibility:hidden}
 .tr h3{margin:0;font-weight:600;font-size:clamp(36px,5.4vw,84px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
 .tr p{font-size:clamp(17px,1.45vw,21px);line-height:1.42;max-width:38ch;text-wrap:pretty}
 .tr b{display:block;font-weight:600;margin-top:.5em}
 #lavori{height:560vh;background:#000}
 .stage,.stage img{position:absolute;inset:0;width:100%;height:100%}
-.stage img{object-fit:cover}
+.stage img{object-fit:cover}@media(max-aspect-ratio:9/10){.stage img{object-fit:contain;left:-24vw;width:148vw;top:7svh}}
 .beam{position:absolute;top:0;bottom:0;left:0;width:5px;margin-left:-2px;background:#fff;box-shadow:0 0 26px 7px #ffffffb0,0 0 130px 40px #ffffff48;opacity:0}
 .tr.w{color:#fff;bottom:auto;top:12svh;align-items:start}.tr.w h3{max-width:12ch}
 nav{transition:opacity .3s}nav.via{opacity:0;pointer-events:none}
@@ -66,7 +67,7 @@ footer p{max-width:90ch}.di{color:#000;font-size:17px;font-weight:500;margin-bot
 <h2 class="cue s b" data-a=".1" data-b=".3"><span>Eccoli. Li lascia ogni lavaggio fatto male.</span></h2>
 <p class="cue s b" data-a=".38" data-b=".64"><span>Li togliamo uno alla volta.</span></p>
 <p class="cue s b" data-a=".71" data-b=".87"><span>Adesso il nero è nero.</span></p></div></section>
-<section class="act" id="luce"><div class="pin"><canvas id="c3" aria-hidden="true"></canvas>
+<section class="act" id="luce"><div class="pin"><canvas id="c3" role="img" aria-label="Auto nera su fondo bianco, da girare"></canvas><button class="gira" id="gira"><svg viewBox="0 0 44 18" aria-hidden="true"><path d="M15 3.5C7 4.6 1.500 6.800 1.500 9.400c0 3.900 9 7 20.500 7s20.500-3.100 20.500-7c0-2.600-5.500-4.800-13.500-5.900M29 -.5l-1 4.200 4 2.300"/></svg>Trascina e girala</button>
 <h2 class="cue" data-a="-1" data-b=".17"><span>Portala alla luce.</span></h2>
 <div class="tr" data-a=".2" data-b=".45"><h3>Correzione della vernice</h3><p>Misuriamo lo spessore, poi lucidiamo pannello per pannello finché la lampada non trova più niente.<b>Da due a quattro giorni</b></p></div>
 <div class="tr" data-a=".47" data-b=".71"><h3>Protezione ceramica</h3><p>Uno strato duro e trasparente sopra la vernice corretta. L’acqua scivola via e lo sporco si attacca meno.<b>Un giorno, più uno di riposo</b></p></div>
@@ -82,43 +83,44 @@ footer p{max-width:90ch}.di{color:#000;font-size:17px;font-weight:500;margin-bot
 <button class="go">Chiedi un appuntamento</button><p id="esito" role="status"></p></form>
 <div class="dove"><p>Lunedì-venerdì, 9-18<br>Solo su appuntamento</p><p>Via della Lampada 7<br>Città d’esempio</p></div></section>
 </main>
-<footer><p class="di">Sito di <svg viewBox="2 0 470 100" role="img" aria-label="ALMA"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(12)"/><path d="M150 0H171V68Q171 81 184 81H216V100H150ZM234 100V0H255L283 54 311 0H332V100H312V42L291 82H275L254 42V100Z"/><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(354)"/></svg></p><p>Sito dimostrativo: lo studio Controluce, i lavori e i recapiti sono inventati. Auto: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>, © 2024 Darmstadt Graphics Group GmbH, modello di Eric Chadwick, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, con materiali modificati.</p></footer>
+<footer><p class="di">Sito di <svg viewBox="2 0 470 100" role="img" aria-label="ALMA"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(12)"/><path d="M150 0H171V68Q171 81 184 81H216V100H150ZM234 100V0H255L283 54 311 0H332V100H312V42L291 82H275L254 42V100Z"/><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(354)"/></svg></p><p>Sito dimostrativo: lo studio Controluce, i lavori e i recapiti sono inventati. L’auto è un modello 3D modificato da noi, non quella di un cliente.</p></footer>
+<script src="cine.js?v=4"></script>
 <script>
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
-const N=64,acts=[$('film'),$('macro'),$('luce'),$('lavori')].map(el=>({el,p:0,cues:[...el.querySelectorAll('.cue,.tr')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}))}));
+const N=93,acts=[$('film'),$('macro'),$('luce'),$('lavori')].map(el=>({el,p:0,cues:[...el.querySelectorAll('.cue,.tr')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}))}));
 const c1=$('c1'),g1=c1.getContext('2d',{alpha:false}),c2=$('c2'),g2=c2.getContext('2d',{alpha:false}),c3=$('c3'),g3=c3.getContext('2d',{alpha:false});
-let W,H,D,set='',im=[],seg=[],dirty=true,ptr=null;
-/* telo: prime 80 immagini, si sfila e si spegne la luce sul fotogramma 0 dell'auto */
-const NT=80,TT=.457;let te=[];
-/* l'auto si carica dopo i primi 20 fotogrammi del telo */
-const telo=(s,poi)=>{let c=0;const ok=()=>{if(++c===20)poi()};const my=te=Array(NT).fill(null),q=[];for(const k of[8,4,2,1])for(let i=0;i<NT;i+=k)if(!q.includes(i))q.push(i);let j=0;const nx=()=>{if(j>=q.length||my!==te)return;const i=q[j++],m=new Image;m.onload=()=>{my[i]=m;dirty=true;ok();nx()};m.onerror=()=>{ok();nx()};m.src=`t${s}/${String(i).padStart(3,'0')}.jpg`};for(let k=0;k<6;k++)nx()};
-/* auto: sequenza di fotogrammi, caricata prima a maglie larghe e poi completa */
-const load=s=>{if(s===set)return;set=s;const my=im=Array(N).fill(null),q=[];for(const k of[16,8,4,2,1])for(let i=0;i<N;i+=k)if(!q.includes(i))q.push(i);if(!q.includes(N-1))q.splice(4,0,N-1);
- let j=0;const nx=()=>{if(j>=q.length||my!==im)return;const i=q[j++],m=new Image;m.onload=()=>{my[i]=m;dirty=true;nx()};m.onerror=nx;m.src=`${s}/${String(i).padStart(3,'0')}.jpg`};telo(s,()=>{for(let k=0;k<6;k++)nx()})};
+let W,H,D,seg=[],dirty=true,ptr=null;
+/* telo, auto e zoom sono un solo filmato: 369 fotogrammi video (93 calcolati). TT = punto in cui il telo e' uscito, fotogramma 44 */
+const TT=.457,anim=[],sveglia=()=>{dirty=true};
+const fonte=(n,anello,nome,sigla)=>{let P=[],V=null;const imm=()=>{V=null;P=Array(n);const q=[];for(const k of[8,4,2,1])for(let i=0;i<n;i+=k)if(!q.includes(i))q.push(i);let j=0;const nx=()=>{if(j>=q.length)return;const i=q[j++],m=new Image;m.onload=()=>{P[i]=m;sveglia();nx()};m.onerror=nx;m.src=`i/${sigla}${String(i).padStart(2,'0')}.webp`};for(let k=0;k<5;k++)nx()};
+ return{carica(){V=cine(anello?n*4:(n-1)*4+1,.25,{pronto:sveglia,anello});V.carica({stretto:innerWidth<800,video:'i/'+nome,senza:imm})},pronta:()=>V?V.pronta():P.length>0,vicino(t){if(V)return V.vicino(t);t=Math.round(t);for(let d=0;d<n;d++)for(const j of[t-d,t+d]){const i=anello?(j+2*n)%n:j;if(P[i])return[i,P[i]]}return[-1,null]}}};
+const pel=fonte(N,false,'film','f'),pg=fonte(60,true,'giro','g');pel.carica();
 /* graffi: ognuno brilla solo se è perpendicolare al raggio che parte dalla lampada */
 const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(77);
 const make=()=>{const n=Math.round(cl(W*H/110,3600,11000));seg=[];for(let i=0;i<n;i++){const x=rnd(),y=rnd(),r=Math.floor(y*3),big=rnd()<.02;seg.push({x,y,a:rnd()*Math.PI,l:big?90+rnd()*160:12+rnd()**2*62,k:(rnd()-.5)*.35,w:.35+rnd()*.65,big,t:(r+(r%2?1-x:x))/3})}};
-/* giro attorno all'auto: si carica solo quando ci si avvicina */
-const gi=Array(N).fill(null);let go3=false;
-const load3=()=>{if(go3)return;go3=true;const q=[];for(const k of[8,4,2,1])for(let i=0;i<N;i+=k)if(!q.includes(i))q.push(i);let j=0;const nx=()=>{if(j>=q.length)return;const i=q[j++],m=new Image;m.onload=()=>{gi[i]=m;dirty=true;nx()};m.onerror=nx;m.src=`g/${String(i).padStart(3,'0')}.jpg`};for(let k=0;k<5;k++)nx();foto()};
-const giro=p=>{const f=cl((p-.03)/.95)*(N-1),t=Math.round(f);let n=-1;for(let d=0;d<N&&n<0;d++)n=gi[t-d]?t-d:gi[t+d]?t+d:-1;g3.globalAlpha=1;g3.fillStyle='#fff';g3.fillRect(0,0,c3.width,c3.height);if(n<0)return;
- const m=gi[n],tall=W/H<.9,s=(tall?W*1.34:Math.min(W*.94,H*1.5))*D/m.width,w=m.width*s,h=m.height*s;g3.globalAlpha=ss(0,.05,p);g3.drawImage(m,(c3.width-w)/2,H*D*(tall?.43:.46)-h*.5,w,h);g3.globalAlpha=1};
+/* l'auto si gira col mouse o col dito: 60 viste gia' pronte, una ogni 6 gradi. In verticale il dito continua a scorrere la pagina */
+const gira=(el,bt,{attiva,inizio,sveglia})=>{const s={a:0,v:0,on:false,tocco:false,passo(t){const dt=Math.min(40,t-(s.t||t));s.t=t;if(!s.on&&s.v){s.a+=s.v*dt;s.v*=Math.pow(.9965,dt);if(Math.abs(s.v)<.0012)s.v=0}if(s.gir){const k=cl((t-(s.g0=s.g0||t))/2600);s.a=s.gir+60*k*k*(3-2*k);if(k===1){s.a=s.gir;s.gir=s.g0=0}}let m=s.on||!!s.v||!!s.gir;if(!m&&s.tocco&&!s.blocca){const d=Math.round(s.a)-s.a;if(Math.abs(d)>.02){s.a+=d*(1-Math.exp(-dt/110));m=true}else s.a+=d}if(!m)s.t=0;return m}};let x=0,tx=0;
+ const via=()=>{if(!s.tocco){s.tocco=true;s.a=inizio()}if(s.gir){s.gir=s.g0=0}};
+ el.addEventListener('pointerdown',e=>{if(!attiva()||e.button||e.target.closest('a,button'))return;x=e.clientX;tx=e.timeStamp;s.pr=true;s.v=0;s.x0=x});
+ el.addEventListener('pointermove',e=>{el.classList.toggle('presa',attiva());if(!s.pr)return;if(!s.on){if(Math.abs(e.clientX-s.x0)<4)return;via();s.on=true;el.classList.add('tiene');bt.classList.add('fatto');try{el.setPointerCapture(e.pointerId)}catch{}}const d=-(e.clientX-x)/Math.min(innerWidth*.85,1100)*60,dt=Math.max(1,e.timeStamp-tx);s.a+=d;s.v=s.v*.6+d/dt*.4;x=e.clientX;tx=e.timeStamp;sveglia()});
+ el.addEventListener('dragstart',e=>e.preventDefault());
+ const fine=e=>{if(!s.pr||e.type==='lostpointercapture'&&e.target!==el)return;s.pr=false;if(s.on){s.on=false;el.classList.remove('tiene');if(calm||e.timeStamp-tx>80)s.v=0;s.v=cl(s.v,-.09,.09);sveglia()}};for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,fine);
+ bt.addEventListener('click',()=>{if(s.gir)return;via();s.v=0;s.gir=s.a||1e-6;sveglia()});bt.addEventListener('keydown',e=>{const d={ArrowLeft:2,ArrowRight:-2}[e.key];if(d){e.preventDefault();via();s.v=0;s.a+=d;sveglia()}});return s};
+/* alla luce: scorrendo l'auto fa mezzo giro, col mouse o col dito la si porta dove si vuole */
+let go3=false,ptg=0;const load3=()=>{if(go3)return;go3=true;pg.carica();foto()},luce=$('luce').firstElementChild,rot=gira(luce,$('gira'),{attiva:()=>pg.pronta()&&acts[2].p>.05,inizio:()=>0,sveglia});rot.blocca=true;
+const giro=p=>{const a=cl((p-.03)/.95)*30+rot.a,[n,m]=pg.vicino((a%60+60)%60);g3.fillStyle='#fff';g3.fillRect(0,0,c3.width,c3.height);if(!m)return;const mw=m.displayWidth||m.width,mh=m.displayHeight||m.height,w=(W/H<.9?W*1.12:Math.min(W*1.06,H*1.68))*D,h=w*mh/mw;g3.globalAlpha=ss(0,.05,p);g3.drawImage(m,(c3.width-w)/2,H*D*(W/H<.9?.42:.46+.075*(1-ss(.12,.34,p)))-h*.54,w,h);g3.globalAlpha=1;g3.globalCompositeOperation='lighter';g3.fillStyle='#040404';g3.fillRect(0,0,c3.width,c3.height);g3.globalCompositeOperation='source-over'};
 /* lavori: la barra di luce attraversa lo schermo e lascia l'auto di un altro colore */
 const st=$('st'),beam=$('beam');let ims=[],fset='';
-const foto=()=>{const k=W/H<.9?'v':'o';if(k===fset)return;fset=k;ims=['Auto rossa','Auto grigia','Auto verde'].map((t,i)=>{const m=ims[i]||st.appendChild(new Image);m.alt=t+' al buio, percorsa da una luce';m.src=`l/${k}${i+1}.jpg`;return m})};
+const foto=()=>{const k=W/H<.9?'v':'o';if(k===fset)return;fset=k;ims=['rossa','grigia','verde'].map((t,i)=>{const m=ims[i]||st.appendChild(new Image);m.alt=`Auto ${t} al buio, percorsa da una luce`;m.src=`i/${t}.webp`;return m})};
 const lav=p=>{let x=-1;[[0,.15],[.42,.52],[.71,.81]].forEach(([a,b],i)=>{const k=ss(a,b,p);if(ims[i])ims[i].style.clipPath=`inset(0 ${100-100*k}% 0 0)`;if(k>0&&k<1)x=k});st.style.background=p<.16?'#fff':'#000';beam.style.opacity=x<0?0:1;beam.style.transform=`translateX(${x*W}px)`};
-const size=()=>{W=innerWidth;H=c1.parentNode.clientHeight;D=Math.min(devicePixelRatio||1,W<700?2:1.5);for(const c of[c1,c2,c3]){c.width=W*D;c.height=H*D}make();load(W/H<.9?'v':'o');if(go3)foto();dirty=true};
-/* stessa camera della resa 3D: tra un fotogramma e l'altro la fiancata viene riproiettata, così non si sdoppia */
-const mx=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),sb=(a,b)=>a.map((x,i)=>x-b[i]),dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-const cam=f=>{const t=f/(N-1),k=ss(0,.62,t),z=ss(.6,1,t),[p0,q0,l0,p1,q1,l1,F]=set==='v'?[[4.6,-7.6,1.25],[0,-.35,.62],58,[2.9,-.9,.95],[.9,.1,.6],70,1120/36]:[[6.2,-5.4,.95],[0,-.2,.62],50,[2.9,-1,.95],[.9,.05,.62],62,1280/36];
- const p=mx(mx(p0,[p0[0]*.93,p0[1]*1.04,p0[2]],k),p1,z),q=mx(q0,q1,z),d=nm(sb(q,p)),R=nm(cr(d,[0,0,1])),U=cr(R,d),L=(l0+(l1-l0)*z)*F;return{q,at:v=>{const e=sb(v,p),w=dt(e,d);return[dt(e,R)/w*L,-dt(e,U)/w*L]}}};
-const warp=(i,f)=>{const A=cam(i),B=cam(f),y=B.q[1],h=B.q[2],P=[[.92,y,h],[.92,y+.3,h],[.92,y,h+.3]],a=P.map(A.at),b=P.map(B.at),ux=a[1][0]-a[0][0],uy=a[1][1]-a[0][1],vx=a[2][0]-a[0][0],vy=a[2][1]-a[0][1],n=ux*vy-uy*vx,X=b[1][0]-b[0][0],Y=b[1][1]-b[0][1],Z=b[2][0]-b[0][0],T=b[2][1]-b[0][1],m=[(X*vy-Z*uy)/n,(Y*vy-T*uy)/n,(Z*ux-X*vx)/n,(T*ux-Y*vx)/n];return[...m,b[0][0]-m[0]*a[0][0]-m[2]*a[0][1],b[0][1]-m[1]*a[0][0]-m[3]*a[0][1]]};
-const put=(m,al,i,f)=>{const s=Math.max(c1.width/m.width,c1.height/m.height),w=m.width*s,h=m.height*s;g1.globalAlpha=al;if(i!==f){const T=warp(i,f);g1.setTransform(T[0],T[1],T[2],T[3],c1.width/2+T[4]*s,c1.height/2+T[5]*s)}else g1.setTransform(1,0,0,1,c1.width/2,c1.height/2);g1.drawImage(m,-w/2,-h/2,w,h);g1.setTransform(1,0,0,1,0,0)};
-const near=i=>{for(let d=0;d<N;d++){if(im[i-d])return i-d;if(im[i+d])return i+d}return-1};
-const film=P=>{if(P<TT){const t=Math.round(P/TT*(NT-1));for(let d=0;d<NT;d++){const m=te[t-d]||te[t+d];if(m){g1.setTransform(1,0,0,1,0,0);g1.fillStyle='#000';g1.fillRect(0,0,c1.width,c1.height);put(m,1,0,0);return}}return}
- const p=(P-TT)/(1-TT),f=cl(p/.94)*(N-1),i=Math.floor(f),n=near(i);g1.globalAlpha=1;g1.fillStyle='#000';g1.fillRect(0,0,c1.width,c1.height);if(n<0)return;put(im[n],1,n,f);if(n===i&&im[i+1])put(im[i+1],f-i,i+1,f);const d=ss(.93,1,p);if(d){g1.globalAlpha=d;g1.fillStyle='#050506';g1.fillRect(0,0,c1.width,c1.height)}g1.globalAlpha=1};
-const paint=p=>{const g=g2;g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#050506';g.fillRect(0,0,W,H);
+const size=()=>{W=innerWidth;H=c1.parentNode.clientHeight;D=Math.min(devicePixelRatio||1,W<700?3:1.5,1920/W);for(const c of[c1,c2,c3]){c.width=Math.round(W*D);c.height=Math.round(H*D);c.getContext('2d').imageSmoothingQuality='high'}const e=Math.min(D,W<700?2:1.25);c2.width=W*e;c2.height=H*e;make();if(go3)foto();dirty=true};
+/* telefono: l'auto sta tutta nella larghezza, sopra e sotto continua il nero; alla fine si entra nella vernice */
+const film=P=>{const t=P<TT?P/TT*44:44+cl((P-TT)/(1-TT)/.94)*48,[n,m]=pel.vicino(t),p=(P-TT)/(1-TT),G=g1;G.fillStyle='#000';G.fillRect(0,0,c1.width,c1.height);if(!m)return;
+ const mw=m.displayWidth||m.width,mh=m.displayHeight||m.height,cov=Math.max(c1.width/mw,c1.height/mh),alto=W/H<.9,z=ss(70,90,t),s=alto?Math.exp(Math.log(c1.width*1.36/mw)*(1-z)+Math.log(cov)*z):cov,w=mw*s,h=mh*s,x=(c1.width-w)/2,y=(c1.height-h)/2;G.drawImage(m,x,y,w,h);
+ if(y>1){const f=h*.1;for(const[a,b]of[[y-1,f],[y+h+1,-f]]){const q=G.createLinearGradient(0,a,0,a+b);q.addColorStop(0,'#000');q.addColorStop(1,'#0000');G.fillStyle=q;G.fillRect(0,Math.min(a,a+b),c1.width,f)}}
+ const d=ss(.93,1,p);if(d){G.globalAlpha=d;G.fillStyle='#050506';G.fillRect(0,0,c1.width,c1.height);G.globalAlpha=1}};
+const paint=p=>{const g=g2,e=c2.width/W;g.setTransform(e,0,0,e,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#050506';g.fillRect(0,0,W,H);
  const M=Math.max(W,H),on=ss(0,.1,p),pol=cl((p-.36)/.3),end=ss(.68,.78,p);
  let lx=W*(.12+.62*ss(0,.34,p)-.24*ss(.34,.7,p)),ly=H*(.3+.12*Math.sin(p*9));
  if(ptr){lx+=(ptr.x-lx)*ptr.k;ly+=(ptr.y-ly)*ptr.k}
@@ -140,12 +142,12 @@ const paint=p=>{const g=g2;g.setTransform(D,0,0,D,0,0);g.globalCompositeOperatio
  if(end){const wh=ss(.88,1,p),y=H*.34,h=5+H*1.5*wh**2.2,w=W*(.2+.9*end);const q=g.createLinearGradient(W/2-w/2,0,W/2+w/2,0);q.addColorStop(0,`rgba(255,255,255,${wh})`);q.addColorStop(.18,`rgba(255,255,255,${end})`);q.addColorStop(.82,`rgba(255,255,255,${end})`);q.addColorStop(1,`rgba(255,255,255,${wh})`);
   const v=g.createLinearGradient(0,y-H*.3,0,y+H*.3);v.addColorStop(0,'rgba(120,130,150,0)');v.addColorStop(.5,`rgba(120,130,150,${.3*end})`);v.addColorStop(1,'rgba(120,130,150,0)');g.fillStyle=v;g.fillRect(0,0,W,H);g.fillStyle=q;g.fillRect(0,y-h/2,W,h)}};
 const nav=document.querySelector('nav'),pre=$('prenota');
-const tick=()=>{let mv=false;nav.classList.toggle('via',pre.getBoundingClientRect().top<70);acts.forEach((a,i)=>{const r=a.el.getBoundingClientRect(),t=cl(-r.top/(r.height-H)),d=t-a.p;if(Math.abs(d)>.0002){a.p+=calm?d:d*.14;mv=true}else a.p=t;a.on=r.top<H&&r.bottom>0;if(i===1&&r.top<H*2)load3();if(i===2&&r.top<H*2)load3();
+let pr_=0;const tick=ora=>{const kk=1-Math.exp(-Math.min(50,ora-pr_||16)/105);pr_=ora||0;if(rot.passo(ora||0)&&acts[2].on)dirty=true;let mv=false;nav.classList.toggle('via',pre.getBoundingClientRect().top<70);acts.forEach((a,i)=>{const r=a.el.getBoundingClientRect(),t=cl(-r.top/(r.height-H)),d=t-a.p;if(Math.abs(d)>.0002){a.p+=calm?d:d*kk;mv=true}else a.p=t;a.on=r.top<H&&r.bottom>0;if(i===1&&r.top<H*2)load3();if(i===2){if(r.top<H*2)load3();const o=pg.pronta()?ss(.06,.12,a.p)*(1-ss(.97,1,a.p)):0,b=$('gira').style;b.opacity=o;b.visibility=o>.01?'visible':'hidden'}
   if(a.on&&(mv||dirty)){[film,paint,giro,lav][i](a.p);for(const c of a.cues){const w=.07,i=ss(c.a,c.a+w,a.p),o=ss(c.b-w,c.b,a.p);c.e.style.opacity=i*(1-o);c.e.style.visibility=i*(1-o)>.01?'visible':'hidden';c.e.style.setProperty('--l',`${100-100*(c.a<0?1:ss(c.a,c.a+w*1.7,a.p))}%`)}if(!i)$('hint').style.opacity=1-ss(.01,.05,a.p)}});
  if(ptr){const k=ptr.on?1:0;if(Math.abs(ptr.k-k)>.004){ptr.k+=(k-ptr.k)*.08;dirty=true;requestAnimationFrame(tick);return}}
  dirty=false;requestAnimationFrame(tick)};
 const mac=$('macro');mac.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;ptr=ptr||{k:0};ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true;dirty=true});mac.addEventListener('pointerleave',()=>{if(ptr){ptr.on=false;dirty=true}});
 $('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);$('esito').textContent=`“Ho una ${d.get('auto')} ${d.get('colore')} e vorrei ${d.get('cosa')}. Posso portarla ${d.get('quando')}.” Questo è un sito dimostrativo: in quello vero la richiesta arriva allo studio.`});
-let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=innerWidth;size()}});lw=innerWidth;size();tick()}
+let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=innerWidth;size()}});lw=innerWidth;size();tick(0)}
 </script>
 </body></html>

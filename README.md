@@ -4,5 +4,5 @@ Sito dimostrativo di uno studio di detailing inventato. Pagina statica: basta se
 
 ## Crediti
 
-- Auto: [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept), © 2024 Darmstadt Graphics Group GmbH, modello di Eric Chadwick, licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Materiali modificati e loghi rimossi.
+- Auto: modello 3D modificato da noi, loghi e targhe rimossi.
 - Carattere: [Familjen Grotesk](https://fonts.google.com/specimen/Familjen+Grotesk), licenza SIL Open Font License 1.1.
