@@ -37,7 +37,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #luce{height:700vh;background:#fff;color:#000}
 #luce .cue{color:#000;font-size:clamp(46px,9vw,144px);max-width:9ch;top:13svh}
 #luce .cue span,#luce .tr span{background:none;color:inherit}
-#luce .pin{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.presa{cursor:grab}.tiene{cursor:grabbing}.gira{position:absolute;z-index:3;right:max(20px,3.4vw);top:9svh;border:0;background:none;color:#000;font:500 18px "Familjen Grotesk",system-ui,sans-serif;min-height:48px;padding:0;cursor:pointer;display:flex;align-items:center;gap:.7em;opacity:0;visibility:hidden}.gira svg{width:2.6em;height:1.1em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6}.gira:focus-visible{outline:2px solid #000;outline-offset:4px}
+#luce .pin{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.presa{cursor:grab}.tiene{cursor:grabbing}.gira{position:absolute;z-index:3;left:max(14px,calc(3.4vw - 6px));top:max(66px,9svh);border:0;background:none;color:#000;font:500 18px "Familjen Grotesk",system-ui,sans-serif;min-height:48px;padding:0;cursor:pointer;display:flex;align-items:center;gap:.7em;opacity:0;visibility:hidden}.gira svg{width:2.6em;height:1.1em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6}.gira:focus-visible{outline:2px solid #000;outline-offset:4px}
 .tr{position:absolute;left:max(20px,7vw);right:max(20px,7vw);bottom:7svh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 6vw;align-items:end;opacity:0;visibility:hidden}
 .tr h3{margin:0;font-weight:600;font-size:clamp(36px,5.4vw,84px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
 .tr p{font-size:clamp(17px,1.45vw,21px);line-height:1.42;max-width:38ch;text-wrap:pretty}
@@ -66,6 +66,7 @@ footer p{max-width:90ch}.di{color:#000;font-size:17px;font-weight:500;margin-bot
 @media(prefers-reduced-motion:reduce){.hint i{animation:none}}
 .alma{position:fixed;z-index:20;right:14px;top:max(12px,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:.55em;min-height:44px;padding:0 17px 0 13px;border-radius:99px;background:#0b4be0;color:#fff!important;font:600 16px/1 system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none!important;white-space:nowrap;transition:opacity .25s,visibility .25s}.alma svg{height:15px;width:auto;fill:#fff}.alma:hover{background:#0035a6}.alma:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #0b4be0}.alma.giu{opacity:0;visibility:hidden}@media(prefers-reduced-motion:reduce){.alma{transition:none}}
 #esito:empty+.poi{display:none}.poi{margin-top:14px;font-size:19px;font-weight:600}.alma{top:66px;right:max(14px,2.4vw)}.cosi{color:inherit;font-weight:inherit;text-underline-offset:5px}.cosi[hidden]{display:none}
+@media(max-width:560px){.gira{top:114px}}
 </style></head><body>
 <nav><a href="#film">Controluce</a><a href="#prenota">Prenota</a></nav>
 <a class="alma giu" href="https://wa.me/393663142858?text=Ciao%20Alessandro%2C%20ho%20visto%20Alma%20Nera.%20Mi%20occupo%20di%20...%20e%20vorrei%20un%20sito%20cos%C3%AC.%20Come%20funziona%3F"><svg viewBox="-12 -2 132 104" aria-hidden="true"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z"/></svg>Voglio un sito così</a>
@@ -96,7 +97,7 @@ footer p{max-width:90ch}.di{color:#000;font-size:17px;font-weight:500;margin-bot
 <div class="dove"><p>Lunedì-venerdì, 9-18<br>Solo su appuntamento</p><p>Via della Lampada 7<br>Città d’esempio</p></div></section>
 </main>
 <footer><p class="di">Alma Nera, un sito di <a href="https://almasiti.github.io/" aria-label="ALMA"><svg viewBox="2 0 470 100" aria-hidden="true"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(12)"/><path d="M150 0H171V68Q171 81 184 81H216V100H150ZM234 100V0H255L283 54 311 0H332V100H312V42L291 82H275L254 42V100Z"/><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(354)"/></svg></a></p><p>Sito dimostrativo: lo studio Controluce, i lavori e i recapiti sono inventati. L’auto è un modello 3D modificato da noi, non quella di un cliente.</p></footer>
-<script src="cine.js?v=6"></script>
+<script src="cine.js?v=7"></script>
 <script>
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
@@ -106,7 +107,7 @@ let W,H,D,seg=[],dirty=true,ptr=null;
 /* telo, auto e zoom sono un solo filmato: 369 fotogrammi video (93 calcolati). TT = punto in cui il telo e' uscito, fotogramma 44 */
 const TT=.457,anim=[],sveglia=()=>{dirty=true};
 const fonte=(n,anello,nome,sigla)=>{let P=[],V=null;const imm=()=>{V=null;P=Array(n);const q=[];for(const k of[8,4,2,1])for(let i=0;i<n;i+=k)if(!q.includes(i))q.push(i);let j=0;const nx=()=>{if(j>=q.length)return;const i=q[j++],m=new Image;m.onload=()=>{P[i]=m;sveglia();nx()};m.onerror=nx;m.src=`i/${sigla}${String(i).padStart(2,'0')}.webp`};for(let k=0;k<5;k++)nx()};
- return{carica(){V=cine(anello?n*4:(n-1)*4+1,.25,{pronto:sveglia,anello});V.carica({stretto:innerWidth<800,video:'i/'+nome,senza:imm})},pronta:()=>V?V.pronta():P.length>0,vicino(t){if(V)return V.vicino(t);t=Math.round(t);for(let d=0;d<n;d++)for(const j of[t-d,t+d]){const i=anello?(j+2*n)%n:j;if(P[i])return[i,P[i]]}return[-1,null]}}};
+ return{carica(){V=cine(anello?n*4:(n-1)*4+1,.25,{pronto:sveglia,anello});V.carica({stretto:innerWidth<800,video:'i/'+nome+(anello?4:''),g:anello?4:8,senza:imm})},pronta:()=>V?V.pronta():P.length>0,vicino(t){if(V)return V.vicino(t);t=Math.round(t);for(let d=0;d<n;d++)for(const j of[t-d,t+d]){const i=anello?(j+2*n)%n:j;if(P[i])return[i,P[i]]}return[-1,null]}}};
 const pel=fonte(N,false,'film','f'),pg=fonte(60,true,'giro','g');pel.carica();
 /* graffi: ognuno brilla solo se è perpendicolare al raggio che parte dalla lampada */
 const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(77);
@@ -124,7 +125,7 @@ let go3=false,ptg=0;const load3=()=>{if(go3)return;go3=true;pg.carica();foto()},
 const giro=p=>{const a=cl((p-.03)/.95)*30+rot.a,[n,m]=pg.vicino((a%60+60)%60);g3.fillStyle='#fff';g3.fillRect(0,0,c3.width,c3.height);if(!m)return;const mw=m.displayWidth||m.width,mh=m.displayHeight||m.height,w=(W/H<.9?W*1.12:Math.min(W*1.06,H*1.68))*D,h=w*mh/mw;g3.globalAlpha=ss(0,.05,p);g3.drawImage(m,(c3.width-w)/2,H*D*(W/H<.9?.42:.46+.075*(1-ss(.12,.34,p)))-h*.54,w,h);g3.globalAlpha=1;g3.globalCompositeOperation='lighter';g3.fillStyle='#040404';g3.fillRect(0,0,c3.width,c3.height);g3.globalCompositeOperation='source-over'};
 /* lavori: la barra di luce attraversa lo schermo e lascia l'auto di un altro colore */
 const st=$('st'),beam=$('beam');let ims=[],fset='';
-const foto=()=>{const k=W/H<.9?'v':'o';if(k===fset)return;fset=k;ims=['rossa','grigia','verde'].map((t,i)=>{const m=ims[i]||st.appendChild(new Image);m.alt=`Auto ${t} al buio, percorsa da una luce`;m.src=`i/${t}.webp`;m.decode&&m.decode().catch(()=>{});return m})};
+const foto=()=>{const k=W/H<.9?'v':'o';if(k===fset)return;fset=k;ims=['rossa','grigia','verde'].map((t,i)=>{const m=ims[i]||st.appendChild(new Image);m.alt=`Auto ${t} al buio, percorsa da una luce`;m.src=`i/${t}.webp?3`;m.decode&&m.decode().catch(()=>{});return m})};
 /* appena il filmato e' pronto si prepara il resto: al primo passaggio non deve caricare niente */
 const presto=()=>pel.pronta()?setTimeout(load3,500):setTimeout(presto,250);addEventListener('load',presto);
 const lav=p=>{let x=-1;[[0,.15],[.42,.52],[.71,.81]].forEach(([a,b],i)=>{const k=ss(a,b,p);if(ims[i])ims[i].style.clipPath=`inset(0 ${100-100*k}% 0 0)`;if(k>0&&k<1)x=k});st.style.background=p<.16?'#fff':'#000';beam.style.opacity=x<0?0:1;beam.style.transform=`translateX(${x*W}px)`};
