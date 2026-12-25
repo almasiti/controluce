@@ -64,8 +64,11 @@ footer{background:#fff;color:#4a4a4c;font-size:14px;padding:0 max(20px,7vw) 34px
 footer p{max-width:90ch}.di{color:#000;font-size:17px;font-weight:500;margin-bottom:22px}.di svg{height:.82em;margin-left:.35em;vertical-align:-.05em}footer a{color:inherit}
 @media(min-aspect-ratio:9/10){#film .hint{left:auto;right:max(20px,7vw);text-align:right}.hint i{margin-left:auto}#film .cue{max-width:none;top:12svh;white-space:nowrap}#film .cue:not(.s){font-size:min(8.2vw,17svh)}#film .cue.s{font-size:min(5.4vw,12svh)}#luce .cue{max-width:none;white-space:nowrap;top:10svh;font-size:min(9vw,16svh)}.cue.b{max-width:21ch}}
 @media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+.alma{position:fixed;z-index:20;right:14px;top:max(12px,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:.55em;min-height:44px;padding:0 17px 0 13px;border-radius:99px;background:#0b4be0;color:#fff!important;font:600 16px/1 system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none!important;white-space:nowrap;transition:opacity .25s,visibility .25s}.alma svg{height:15px;width:auto;fill:#fff}.alma:hover{background:#0035a6}.alma:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #0b4be0}.alma.giu{opacity:0;visibility:hidden}@media(prefers-reduced-motion:reduce){.alma{transition:none}}
+#esito:empty+.poi{display:none}.poi{margin-top:14px;font-size:19px;font-weight:600}.alma{top:66px;right:max(14px,2.4vw)}.cosi{color:inherit;font-weight:inherit;text-underline-offset:5px}.cosi[hidden]{display:none}
 </style></head><body>
 <nav><a href="#film">Controluce</a><a href="#prenota">Prenota</a></nav>
+<a class="alma giu" href="https://wa.me/393663142858?text=Ciao%20Alessandro%2C%20ho%20visto%20Alma%20Nera.%20Mi%20occupo%20di%20...%20e%20vorrei%20un%20sito%20cos%C3%AC.%20Come%20funziona%3F"><svg viewBox="-12 -2 132 104" aria-hidden="true"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z"/></svg>Voglio un sito così</a>
 <main>
 <section class="act" id="film"><div class="pin"><canvas id="c1" aria-hidden="true"></canvas>
 <h1 class="cue" data-a=".41" data-b=".585"><span>Il nero non perdona.</span></h1>
@@ -89,10 +92,10 @@ footer p{max-width:90ch}.di{color:#000;font-size:17px;font-weight:500;margin-bot
 </div></section>
 <section id="prenota"><h2>Una alla volta.</h2>
 <form id="f"><p class="frase">Ho una <input name="auto" aria-label="Marca e modello" placeholder="marca e modello" autocomplete="off" required maxlength="40"> <select name="colore" aria-label="Colore"><option>nera</option><option>bianca</option><option>grigia</option><option>rossa</option><option>blu</option><option>di un altro colore</option></select> e vorrei <select name="cosa" aria-label="Trattamento"><option>togliere i graffi</option><option>proteggerla con la ceramica</option><option>metterle la pellicola</option><option>un vostro consiglio</option></select>. Posso portarla <select name="quando" aria-label="Quando"><option>appena c’è posto</option><option>il mese prossimo</option><option>in primavera</option></select>.</p>
-<button class="go">Chiedi un appuntamento</button><p id="esito" role="status"></p></form>
+<button class="go">Chiedi un appuntamento</button><p id="esito" role="status"></p><p class="poi"><a class="cosi" href="https://wa.me/393663142858?text=Ciao%20Alessandro%2C%20ho%20visto%20Alma%20Nera.%20Mi%20occupo%20di%20...%20e%20vorrei%20un%20sito%20cos%C3%AC.%20Come%20funziona%3F">Voglio un sito così per il mio studio</a></p></form>
 <div class="dove"><p>Lunedì-venerdì, 9-18<br>Solo su appuntamento</p><p>Via della Lampada 7<br>Città d’esempio</p></div></section>
 </main>
-<footer><p class="di">Sito di <svg viewBox="2 0 470 100" role="img" aria-label="ALMA"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(12)"/><path d="M150 0H171V68Q171 81 184 81H216V100H150ZM234 100V0H255L283 54 311 0H332V100H312V42L291 82H275L254 42V100Z"/><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(354)"/></svg></p><p>Sito dimostrativo: lo studio Controluce, i lavori e i recapiti sono inventati. L’auto è un modello 3D modificato da noi, non quella di un cliente.</p></footer>
+<footer><p class="di">Alma Nera, un sito di <a href="https://almasiti.github.io/" aria-label="ALMA"><svg viewBox="2 0 470 100" aria-hidden="true"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(12)"/><path d="M150 0H171V68Q171 81 184 81H216V100H150ZM234 100V0H255L283 54 311 0H332V100H312V42L291 82H275L254 42V100Z"/><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(354)"/></svg></a></p><p>Sito dimostrativo: lo studio Controluce, i lavori e i recapiti sono inventati. L’auto è un modello 3D modificato da noi, non quella di un cliente.</p></footer>
 <script src="cine.js?v=4"></script>
 <script>
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -163,4 +166,4 @@ let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=i
 /* la scheda video prepara i graffi mentre si guarda ancora il telo: cosi' la prima volta non c'e' lo scatto */
 if(self.createImageBitmap&&!calm)setTimeout(async()=>{for(const p of[.03,.2,.34,.5,.62,.75]){if(acts[1].on)break;paint(p);try{(await createImageBitmap(c2,0,0,8,8)).close()}catch{}await new Promise(r=>setTimeout(r,60))}dirty=true},900)}
 </script>
-</body></html>
+<script>{const e=document.querySelector(".alma"),f=()=>e.classList.toggle("giu",scrollY<innerHeight*.9);addEventListener("scroll",f,{passive:true});f()}</script></body></html>
